@@ -1,10 +1,12 @@
 # Shorter but Stranger: How Major Power Outages Changed from 2000 to 2016
 
+Project for DSC 80 at UCSD
+
 By Anavi Chitnis
 
 # Introduction
 
-In my final project for DSC 80, I analyze a dataset of major power outages in the continental U.S. from January 2000 to July 2016. The U.S. Department of Energy counts an outage as "major" if it affected at least 50,000 customers or caused an unplanned loss of at least 300 megawatts of demand. The data were compiled by Purdue University's Laboratory for Advancing Sustainable Critical Infrastructure (LASCI) and also include climate, economic, and land-use information about the affected states.
+In this project, I analyze a dataset of major power outages in the continental U.S. from January 2000 to July 2016. The U.S. Department of Energy counts an outage as "major" if it affected at least 50,000 customers or caused an unplanned loss of at least 300 megawatts of demand. The data were compiled by Purdue University's Laboratory for Advancing Sustainable Critical Infrastructure (LASCI) and also include climate, economic, and land-use information about the affected states.
 
 **My central question is: how have the characteristics of major power outages, especially their duration, changed between 2000-2010 and 2011-2016, and can era and cause help predict how long an outage will last?**
 
