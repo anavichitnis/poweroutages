@@ -55,7 +55,7 @@ After cleaning, there are still 1,534 outages. The first few rows, showing a sub
 First, I looked at how outage durations are distributed. Durations are extremely right-skewed, so I used a logarithmic x-axis.
 
 <iframe
-  src="assets/duration-dist.html"
+  src="duration-dist.html"
   width="800"
   height="600"
   frameborder="0"
@@ -66,7 +66,7 @@ Most major outages last hours to a couple of days, but a long tail of events las
 Next, I looked at how many major outages occurred each year and what caused them.
 
 <iframe
-  src="assets/outages-per-year.html"
+  src="outages-per-year.html"
   width="800"
   height="600"
   frameborder="0"
@@ -79,7 +79,7 @@ The number of reported major outages jumps in 2011, and the mix of causes shifts
 I compared outage duration across causes of outage.
 
 <iframe
-  src="assets/duration-by-cause.html"
+  src="duration-by-cause.html"
   width="800"
   height="600"
   frameborder="0"
@@ -90,7 +90,7 @@ Different causes have very different duration profiles: fuel supply emergencies 
 Then I compared durations in the two periods I am interested in.
 
 <iframe
-  src="assets/duration-by-period.html"
+  src="duration-by-period.html"
   width="800"
   height="600"
   frameborder="0"
@@ -101,7 +101,7 @@ The typical outage in 2011-2016 (median about 375 minutes) is much shorter than 
 Finally, I checked whether the two severity measures, duration and customers affected, tell the same story.
 
 <iframe
-  src="assets/duration-vs-customers.html"
+  src="duration-vs-customers.html"
   width="800"
   height="600"
   frameborder="0"
@@ -141,7 +141,7 @@ I tested whether the missingness of `CUSTOMERS.AFFECTED` depends on other column
 **Alternative hypothesis:** The distribution of `CAUSE.CATEGORY` is different when `CUSTOMERS.AFFECTED` is missing.
 
 <iframe
-  src="assets/missing-cause-dist.html"
+  src="missing-cause-dist.html"
   width="800"
   height="600"
   frameborder="0"
@@ -150,7 +150,7 @@ I tested whether the missingness of `CUSTOMERS.AFFECTED` depends on other column
 The observed TVD was about 0.76, and none of the 1,000 permuted TVDs was as large (p-value < 0.001), shown below. I reject the null hypothesis: the missingness of `CUSTOMERS.AFFECTED` **does depend** on cause category (it is MAR with respect to cause). For example, intentional attacks are rarely accompanied by a customer count.
 
 <iframe
-  src="assets/missing-cause.html"
+  src="missing-cause.html"
   width="800"
   height="600"
   frameborder="0"
@@ -164,7 +164,7 @@ The observed TVD was about 0.76, and none of the 1,000 permuted TVDs was as larg
 The observed TVD was only about 0.03, with a p-value of roughly 0.5 (shown below). I fail to reject the null hypothesis: the data do not show that missingness of `CUSTOMERS.AFFECTED` depends on climate category.
 
 <iframe
-  src="assets/missing-climate.html"
+  src="missing-climate.html"
   width="800"
   height="600"
   frameborder="0"
@@ -187,7 +187,7 @@ I test whether outages became shorter after 2011. The relevant columns are `OUTA
 **Result:** The observed statistic was about **-1,213 minutes** (median ~375 vs ~1,588). None of the 5,000 permuted statistics were as small, so the **p-value is below 0.001**. I reject the null hypothesis: the data are consistent with major outages being shorter in 2011-2016.
 
 <iframe
-  src="assets/hypothesis-test.html"
+  src="hypothesis-test.html"
   width="800"
   height="600"
   frameborder="0"
@@ -233,7 +233,7 @@ I chose gradient boosting because it can learn interactions that the linear base
 The final model reaches a test **RMSE of about 0.74 and R² of about 0.51**, an improvement over the baseline's 0.81 and 0.41. To check that this isn't luck of a single split, I repeated the comparison over five random splits, and the final model won every time (average RMSE 0.833 for the baseline versus 0.761 for the final model).
 
 <iframe
-  src="assets/predicted-vs-actual.html"
+  src="predicted-vs-actual.html"
   width="800"
   height="600"
   frameborder="0"
@@ -258,7 +258,7 @@ I ask whether my final model performs worse for outages from one period than the
 **Result:** The RMSE was about 0.63 for 2000-2010 outages and about 0.81 for 2011-2016 outages, an observed difference of about 0.18. The p-value was about 0.004, so I reject the null hypothesis: the model appears to be less accurate for more recent outages.
 
 <iframe
-  src="assets/fairness-test.html"
+  src="fairness-test.html"
   width="800"
   height="600"
   frameborder="0"
