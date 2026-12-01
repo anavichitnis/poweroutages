@@ -101,7 +101,7 @@ The typical outage in 2011-2016 (median about 375 minutes) is much shorter than 
 Finally, I checked whether the two severity measures, duration and customers affected, tell the same story.
 
 <iframe
-  src="duration-vs-customers.html"
+  src="duration_vs_customers.html"
   width="800"
   height="600"
   frameborder="0"
