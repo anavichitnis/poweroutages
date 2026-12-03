@@ -6,11 +6,11 @@ By Anavi Chitnis
 
 # Introduction
 
-In this project, I analyze a dataset of major power outages in the continental U.S. from January 2000 to July 2016. The data were compiled by Purdue University's Laboratory for Advancing Sustainable Critical Infrastructure (LASCI) and includes a plethora of information, ranging from characteristics of the outages to characteristics about the affected cities and their populations. 
+In this project, I analyze a dataset of major power outages in the continental U.S. from January 2000 to July 2016. The data were compiled by Purdue University's Laboratory for Advancing Sustainable Critical Infrastructure (LASCI) and includes a plethora of information, ranging from characteristics of the outages to characteristics about the affected states and their populations. 
 
 **My central question is: how have the characteristics of major power outages, especially their duration, changed between 2000-2010 and 2011-2016, and can era and cause help predict how long an outage will last?**
 
-This question is extremely important to uncover because duration is the part of an outage people feel most: it determines whether food spoils, whether hospitals run on backup generators, and how much an outage costs the economy. If outages are getting shorter, we want to know why, and if outages are longer, we want to know where and if one group is disproportionately affected. If we can predict how long an outage will last as it begins, utilities companies, emergency planners, and government agencies can allocate crews and resources earlier, to lower the outage duration, and perhaps even eliminate it all together. 
+This question is extremely important to uncover because duration is the part of an outage people feel most: it determines whether food spoils, whether hospitals run on backup generators, and how much an outage costs the economy. If outages are getting shorter, we want to know why, and perhaps if there is anything strange about these time-course shifts. If we can predict how long an outage will last as it begins, utility companies, emergency planners, and government agencies can allocate crews and resources earlier, to lower the outage duration, and perhaps even eliminate it altogether. 
 
 The raw dataset has 1,534 outages (rows) and 57 columns. The columns relevant to my question are:
 
@@ -41,9 +41,7 @@ The Excel file is not in a ready-to-use format, and the cleaning steps below are
 
 3. **Replaced impossible zeros with missing values.** A *major* outage cannot last 0 minutes, affect 0 customers, or lose 0 MW. These zeros are placeholders for "not reported," so I replaced them with `NaN`. Leaving them would have pulled averages down and made unreported outages look like very short, tiny ones.
 
-4.**Got rid of unnecessary columns** I selected only the columns I deemed relevant to my search, which were `YEAR`, `U.S._STATE`, `CAUSE.CATEGORY`, `OUTAGE.START`, `OUTAGE.DURATION`, `CUSTOMERS.AFFECTED`. 
-
-5. **Added a period label.** I created a `PERIOD` column marking each outage as 2000-2010 or 2011-2016. I want to note that I did this later on in the analysis process looking at the exploratory plots below, since they showed the character of outages changing around 2011.
+4. **Added a period label.** I created a `PERIOD` column marking each outage as 2000-2010 or 2011-2016. I want to note that I did this later on in the analysis process looking at the exploratory plots below, since they showed the character of outages changing around 2011.
 
 After cleaning, there are still 1,534 outages. The first few rows, showing a subset of columns, are:
 
@@ -60,7 +58,7 @@ After cleaning, there are still 1,534 outages. The first few rows, showing a sub
 First, I looked at how outage durations are distributed. Durations are extremely right-skewed, so I used a logarithmic x-axis.
 
 <iframe
-  src="duration-dist.html"
+  src="assets_updated/duration-dist.html"
   width="800"
   height="600"
   frameborder="0"
@@ -68,23 +66,24 @@ First, I looked at how outage durations are distributed. Durations are extremely
 
 Most major outages last hours to a couple of days, but a long tail of events lasts for many days or weeks. Because a handful of extreme outages dominate the mean, I use medians and log scales throughout this project.
 
-Next, I looked at how many major outages occurred each year and what caused them.
+
+## Bivariate Analysis
+
+I looked at how many major outages occurred each year and what caused them.
 
 <iframe
-  src="outages-per-year.html"
+  src="assets_updated/outages-per-year.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
 
-The number of reported major outages jumps rather significantly in 2011, and the mix of causes shifts sharply: intentional attacks are almost absent before 2011 but make up a large share of events afterwards, while severe weather stays the biggest single cause. (2016 only covers January to July.) 
-
-## Bivariate Analysis
+The number of reported major outages jumps rather significantly in 2011, and the mix of causes shifts sharply: intentional attacks are almost absent before 2011 but make up a large share of events afterwards. (2016 only covers January to July.) 
 
 I compared outage duration across causes of outage.
 
 <iframe
-  src="duration-by-cause.html"
+  src="assets_updated/duration-by-cause.html"
   width="800"
   height="600"
   frameborder="0"
@@ -95,7 +94,7 @@ Different causes have very different duration profiles: fuel supply emergencies 
 I then compared durations in the two periods I am interested in, based off of my prior univariate analysis plot.
 
 <iframe
-  src="duration-by-period.html"
+  src="assets_updated/duration-by-period.html"
   width="800"
   height="600"
   frameborder="0"
@@ -118,13 +117,13 @@ This pivot table shows the number of outages and the median duration (in minutes
 | severe weather                |                 431 |                 310 |                 2855 |                 1935 |
 | system operability disruption |                  74 |                  46 |                  243 |                  200 |
 
-Two things stand out. First, the period shift is partly one of composition: intentional attacks went from 2 events to 330, and they got shorter (median 92 minutes). Second, durations are also shorter within nearly every cause (for example, severe weather fell from a median of 2,855 to 1,935 minutes), so the change is not only a change in the cause, but rather perhaps some other variable outside of our dataset is at play.
+Two things stand out. First, the period shift is partly one of composition: intentional attacks went from 2 events to 330, and they got shorter (median 92 minutes), though several groups are small. Second, durations are also shorter within every cause (for example, severe weather fell from a median of 2,855 to 1,935 minutes), so the change is not only a change in the cause. 
 
 # Assessment of Missingness
 
 ## NMAR Analysis
 
-I believe `CUSTOMERS.AFFECTED` (missing for about 43% of outages once placeholder zeros are treated as missing) is likely **NMAR** (not missing at random). The data are assembled from many different reports, and whether a customer count appears probably depends on the number itself: a utility may be less likely to report, or be unable to estimate, the number of customers for a small or perhpas unusual event. Because the chance of being missing plausibly depends on the missing value, I can't explain it using other columns alone. Additional data that could make it MAR would be the identity and size of the reporting utility and the type or source of each report (for example, an official filing versus a news report). If missingness were fully explained by those columns, it would be MAR.
+I believe `CUSTOMERS.AFFECTED` (missing for about 43% of outages once placeholder zeros are treated as missing) is likely **NMAR** (not missing at random). The data are assembled from many different reports, and whether a customer count appears probably depends on the number itself: a utility may be less likely to report, or be unable to estimate, the number of customers for a small or perhaps unusual event. Because the chance of being missing plausibly depends on the missing value, I can't explain it using other columns alone. Additional data that could make it MAR would be the identity and size of the reporting utility and the type or source of each report (for example, an official filing versus a news report). If missingness were fully explained by those columns, it would be MAR.
 
 ## Missingness Dependency
 
@@ -136,16 +135,16 @@ I tested whether the missingness of `CUSTOMERS.AFFECTED` depends on other column
 **Alternative hypothesis:** The distribution of `CAUSE.CATEGORY` is different when `CUSTOMERS.AFFECTED` is missing.
 
 <iframe
-  src="missing-cause-dist.html"
+  src="assets_updated/missing-cause-dist.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
 
-The observed TVD was about 0.76, and none of the 1,000 permuted TVDs was as large (p-value < 0.001), shown below. I reject the null hypothesis: the missingness of `CUSTOMERS.AFFECTED` **does depend** on cause category (it is MAR with respect to cause). 
+When `CUSTOMERS.AFFECTED` is missing, 61% of those outages are intentional attacks, compared with 2% when it is present. The count is missing for 95% of attacks but only 7% of severe-weather outages. The observed TVD was about 0.76, and none of the 1,000 permuted TVDs was as large (p-value < 0.001), shown above. I reject the null hypothesis: the missingness of `CUSTOMERS.AFFECTED` **does depend** on cause category (it is MAR with respect to cause). 
 
 <iframe
-  src="missing-cause.html"
+  src="assets_updated/missing-cause.html"
   width="800"
   height="600"
   frameborder="0"
@@ -159,7 +158,7 @@ The observed TVD was about 0.76, and none of the 1,000 permuted TVDs was as larg
 The observed TVD was only about 0.03, with a p-value of roughly 0.5 (shown below). I fail to reject the null hypothesis: the data do not show that missingness of `CUSTOMERS.AFFECTED` depends on climate category.
 
 <iframe
-  src="missing-climate.html"
+  src="assets_updated/missing-climate.html"
   width="800"
   height="600"
   frameborder="0"
@@ -182,7 +181,7 @@ I test whether outages became shorter after 2011. The relevant columns are `OUTA
 **Result:** The observed statistic was about **-1,213 minutes** (median ~375 vs ~1,588). None of the 5,000 permuted statistics were as small, so the **p-value is below 0.001**. I reject the null hypothesis: the data are consistent with major outages being shorter in 2011-2016.
 
 <iframe
-  src="hypothesis-test.html"
+  src="assets_updated/hypothesis-test.html"
   width="800"
   height="600"
   frameborder="0"
@@ -202,7 +201,7 @@ I want to note that this is an observational comparison, so I cannot say *why* d
 
 **Time of prediction:** I assume we are predicting just after an outage begins, once a preliminary cause is reported. The model uses only information available at that point: cause category, climate region, ocean anomaly level, year, month, start time, and state-level population density, per-capita GSP and electricity price. I do **not** use restoration time, customers affected, or demand loss, since those are known only after or during the outage. A caveat is that the final cause label may sometimes be assigned after the fact.
 
-I split the data into 80% training and 20% test sets, and I tuned models using 5-fold cross-validation on the training set only, so the test set is never used for model selection.
+I dropped 136 rows due to them missing duration or start time, leaving 1,398 rows available for modeling. I split the data into 80% training (1118 rows) and 20% test sets (280 rows), and I tuned models using 5-fold cross-validation on the training set only, so the test set is never used for model selection.
 
 # Baseline Model
 
@@ -212,7 +211,7 @@ My baseline is a `LinearRegression` model inside a single scikit-learn `Pipeline
 - **2 quantitative:** `ANOMALY.LEVEL` and `YEAR`, left as-is (missing values filled with the median).
 - There are no ordinal features.
 
-On the held-out test set, the baseline achieves an **RMSE of about 0.81** (log10 minutes) and an **R² of about 0.41**. For comparison, always predicting the training mean gives an RMSE of about 1.05, so the baseline captures real signal, mostly from cause category. However, I don't consider it *good*: an average error of 0.8 on the log scale is still a factor of about 6 in minutes, and a linear model can't capture interactions (such as a cause behaving differently in different regions or eras) or effects like time of day and season.
+On the held-out test set, the baseline achieves an **RMSE of about 0.81** (log10 minutes) and an **R² of about 0.41**. For comparison, always predicting the training mean gives an RMSE of about 1.05, so the baseline captures real signal. However, I don't consider it *good*: an average error of 0.8 on the log scale is still a factor of about 6 in minutes, and the baseline model can't capture interactions (such as a cause behaving differently in different regions or eras) or effects like time of day and season.
 
 # Final Model
 
@@ -226,16 +225,18 @@ My final model is a `GradientBoostingRegressor` inside a single `Pipeline`, usin
 
 - **State context** (quantitative): urban population density, per-capita GSP, and electricity price, since denser, wealthier areas may restore power more quickly.
 
-I chose gradient boosting because it can learn interactions that the linear baseline cannot. I tuned four hyperparameters with `GridSearchCV` (5-fold, on the training set only): the number of trees, the tree depth, the learning rate (which trade off against each other), and the minimum leaf size (fixed at 10 to stop leaves from memorizing individual outages). The best settings were **250 trees, depth 3, learning rate 0.05**.
+I chose gradient boosting because it can learn interactions that the linear baseline cannot. Using `GridSearchCV` (5-fold, on the training set only), I tuned three hyperparameters—the number of trees (n_estimators), the tree depth (max_depth), and the learning rate (learning_rate), which trade off against each other—while fixing the minimum leaf size (min_samples_leaf) at 10 to prevent leaves from memorizing individual outages. The best settings were **250 trees, depth 3, and learning rate 0.05**.
 
 The final model reaches a test **RMSE of about 0.74 and R² of about 0.51**, an improvement over the baseline's 0.81 and 0.41. To check that this isn't luck of a single split, I repeated the comparison over five random splits, and the final model won every time (average RMSE 0.833 for the baseline versus 0.761 for the final model).
 
 <iframe
-  src="predicted-vs-actual.html"
+  src="assets_updated/predicted-vs-actual.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
+
+Predictions track actual durations reasonably well (correlation about 0.72), but the model is pulled toward the middle. It overpredicts the shortest outages and underpredicts the longest. 
 
 **Limitation:** In a harder forward-in-time check (training on 2000-2013 and testing on 2014-2016), the final model did *not* beat the baseline (RMSE about 1.11 versus 1.04). This is consistent with my hypothesis test: outage patterns changed over time, so a flexible model trained mostly on older outages may not carry over well to newer ones.
 
@@ -258,12 +259,5 @@ I ask whether my final model performs worse for outages from one period than the
 **Significance level:** 0.05, using a permutation test with 5,000 shuffles of the group labels and the already-fitted final model.
 
 **Result:** The RMSE was about 0.63 for 2000-2010 outages and about 0.81 for 2011-2016 outages, an observed difference of about 0.18. The p-value was about 0.004, so I reject the null hypothesis. The model appears to be less accurate for more recent outages.
-
-<iframe
-  src="fairness-test.html"
-  width="800"
-  height="600"
-  frameborder="0"
-></iframe>
 
 A possible (untested) explanation is that the recent period contains many short intentional-attack events and a more varied mix of outages, which are harder to predict from my features. 
